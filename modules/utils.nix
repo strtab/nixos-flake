@@ -78,6 +78,7 @@ in
     parted
     ntfs3g
     exfat
+    file
     lsof
     ncdu
 
