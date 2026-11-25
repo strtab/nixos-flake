@@ -53,10 +53,10 @@ jobs:
       - name: Build
         run: nix run nixpkgs#nixos-rebuild -- build --flake .#moonveil --print-build-logs
 
-      - name: Commit changes
-        uses: devops-infra/action-commit-push@v1.5.0
+      - name: Commit & Push changes
+        uses: actions-js/push@master
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          commit_message: "[CI] update lock file"
-          user_email: "github-actions[bot]@users.noreply.github.com"
-          user_name: "github-actions[bot]"
+          author_email: "github-actions[bot]@users.noreply.github.com"
+          author_name: "github-actions[bot]"
+          message: "[CI] update lock file"
