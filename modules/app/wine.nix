@@ -16,6 +16,7 @@ in
         WINEARCH = "win64";
       };
       systemPackages = with pkgs-unstable; [
+        cabextract
         winetricks
         wineWow64Packages.stable
         wineWow64Packages.waylandFull
