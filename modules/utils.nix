@@ -21,9 +21,21 @@ in
       enable = true;
       binfmt = true;
       package = pkgs.appimage-run.override {
-        extraPkgs = pkgs: [
-          pkgs.qt6.qtwayland
-          pkgs.libxkbcommon
+        extraPkgs = p: with p; [
+          zstd
+          libxkbcommon
+          fontconfig
+          freetype
+          dbus
+          libGL
+          libxcb
+          libxcb-cursor
+          libxcb-wm
+          libxcb-image
+          libxcb-keysyms
+          libxcb-render-util
+          qt6.qtwayland
+          libxkbcommon
         ];
       };
     };
