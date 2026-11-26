@@ -1,7 +1,7 @@
 { pkgs, lib, ... }:
 let
   # Default command executed after login
-  session = "start-hyprland 2>/dev/null";
+  session = "start-hyprland &>/dev/null";
 in
 {
   environment.systemPackages = [ pkgs.tuigreet ];

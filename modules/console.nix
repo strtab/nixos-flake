@@ -1,13 +1,9 @@
-{
-  pkgs,
-  lib,
-  config,
-  ...
-}:
+{ pkgs, ... }:
 {
   console = {
     font = "${pkgs.terminus_font}/share/consolefonts/ter-v16n.psf.gz";
     packages = [ pkgs.terminus_font ];
+    earlySetup = true;
     colors = [
       "000000"
       "D14D41"
