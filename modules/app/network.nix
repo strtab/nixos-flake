@@ -4,12 +4,13 @@
     openvpn
     openssh
 
-    samba
     freerdp
+    samba
 
     inetutils
     dnsutils
     curlFull
+    tcpdump
     sshfs
     rsync
     wget
