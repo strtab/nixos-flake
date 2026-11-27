@@ -23,7 +23,6 @@ in
       package = pkgs.appimage-run.override {
         extraPkgs = p: with p; [
           zstd
-          libxkbcommon
           fontconfig
           freetype
           dbus
