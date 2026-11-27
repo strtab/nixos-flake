@@ -12,6 +12,7 @@ in
       isNormalUser = true;
       description = "${username} account";
       extraGroups = [
+        "systemd-journal"
         "networkmanager"
         "wheel"
       ];
