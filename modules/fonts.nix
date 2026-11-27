@@ -4,46 +4,34 @@
     enableDefaultPackages = true;
     packages = with pkgs; [
       inter
-
       vista-fonts
       corefonts
-
-      twemoji-color-font
-
+      noto-fonts-color-emoji # replaces twemoji-color-font
       noto-fonts-cjk-sans
       noto-fonts-cjk-serif
       noto-fonts
-
       nerd-fonts.jetbrains-mono
       geist-font
     ];
 
-    fontDir.enable = true;
-
-    fontconfig = {
-      enable = true;
-      antialias = true;
-      hinting = {
-        enable = true;
-        style = "slight";
-      };
-      subpixel.rgba = "none";
-      defaultFonts = {
-        monospace = [
-          "Geist Mono Medium"
-          "JetBrainsMono Nerd Font"
-          "Roboto Mono"
-        ];
-        emoji = [ "Twitter Color Emoji" ];
-        sansSerif = [
-          "Inter"
-          "Noto Sans"
-        ];
-        serif = [
-          "Tex Gyre Schola"
-          "Noto Serif"
-        ];
-      };
+    fontconfig.defaultFonts = {
+      monospace = [
+        "Geist Mono Medium"
+        "JetBrainsMono Nerd Font"
+        "Roboto Mono"
+        "Noto Color Emoji"
+      ];
+      sansSerif = [
+        "Inter"
+        "Noto Sans"
+        "Noto Color Emoji"
+      ];
+      serif = [
+        "Tex Gyre Schola"
+        "Noto Serif"
+        "Noto Color Emoji"
+      ];
+      emoji = [ "Noto Color Emoji" ];
     };
   };
 }
