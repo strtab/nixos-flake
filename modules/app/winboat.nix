@@ -11,15 +11,8 @@
       "electron-40.10.5"
     ];
     environment.systemPackages = with pkgs; [
-      docker
       winboat
     ];
-    users.users."${config.var.username}".extraGroups = [ "docker" ];
-    virtualisation = {
-      docker = {
-        enable = true;
-        autoPrune.enable = true;
-      };
-    };
+    modules.docker.enable = true;
   };
 }
