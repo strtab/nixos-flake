@@ -88,8 +88,8 @@ in
 
     keepAlive = lib.mkOption {
       type = lib.types.nullOr lib.types.ints.positive;
-      default = 600;
-      description = "Seconds of inactivity before the model is unloaded from memory. null keeps it loaded.";
+      default = 900;
+      description = "Seconds of inactivity before the model is unloaded from memory. null keeps it loaded. 15 minuts by default";
     };
 
     modelsMax = lib.mkOption {
