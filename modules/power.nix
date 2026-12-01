@@ -11,5 +11,6 @@
     HandlePowerKey = "ignore";
     # Long press powers off
     HandlePowerKeyLongPress = "poweroff";
+    PowerKeyLongPressSec = "2s";
   };
 }
