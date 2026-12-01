@@ -14,6 +14,6 @@
     "ec" = "echo \"$?\"";
     "sduo" = "sudo";
     "noproxy" = "SOCKS_SERVER=\"\" https_proxy=\"\" http_proxy=\"\" all_proxy=\"\"";
-    clean = "sudo sync; sudo journalctl --rotate --vacuum-size=10M; sudo nix-collect-garbage -d; nix-collect-garbage -d; sudo nix store optimise";
+    clean = "sudo sync; rm -rf ~/.cache/thumbnails; sudo journalctl --rotate --vacuum-size=10M; sudo nix-collect-garbage -d; nix-collect-garbage -d; sudo nix store optimise";
   };
 }
