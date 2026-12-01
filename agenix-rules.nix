@@ -17,4 +17,5 @@ in
   "secrets/pi/keyrouter.age".publicKeys = systems ++ users;
   "secrets/borgbackup/keyfile.age".publicKeys = systems ++ users;
   "secrets/borgbackup/passphrase.age".publicKeys = systems ++ users;
+  "secrets/hf-token.age".publicKeys = systems ++ users;
 }
