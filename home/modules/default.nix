@@ -3,6 +3,7 @@
   imports = [
     ./qbittorrent.nix
     ./pi-coding-agent
+    ./huggingface.nix
     ./hyprland.nix
     ./obsidian.nix
     ./dolphin.nix
