@@ -13,9 +13,10 @@
     };
 
     environment.systemPackages = with pkgs; [
-      nwjs # Launch rmmz games
       portablemc # Console minecraft launcher
+      protontricks
       steam-run
+      nwjs # Launch rmmz games
     ];
   };
 }
