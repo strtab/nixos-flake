@@ -34,17 +34,6 @@ let
       cudaPackages = pkgs-unstable.cudaPackages_12;
     }).overrideAttrs
       (old: {
-        version = "master-${inputs.llama-cpp.shortRev}";
-        src = inputs.llama-cpp;
-        buildInputs = (old.buildInputs or [ ]) ++ [
-          pkgs-unstable.cudaPackages_12.cuda_nvml_dev
-        ];
-        doCheck = false;
-        nativeBuildInputs = builtins.filter (p: (p.name or "") != "npm-config-hook") old.nativeBuildInputs;
-        npmDeps = null;
-        preConfigure = ''
-          prependToVar cmakeFlags "-DLLAMA_BUILD_COMMIT:STRING=$(cat COMMIT)"
-        '';
         cmakeFlags = (old.cmakeFlags or [ ]) ++ [ "-DCMAKE_CUDA_ARCHITECTURES=61" ];
       });
 in
@@ -65,6 +54,7 @@ in
     office.enable = true;
     games.enable = true;
     vial.enable = true;
+    docker.enable = true;
     borgbackup.enable = true;
     hysteria = {
       useSecrets = true;
@@ -74,26 +64,46 @@ in
       enable = true;
       package = llama-cpp-pascal;
       ui = false;
+      keepAlive = 1800;
       models = {
-        "HauhauCS/Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive:Q4_K_P" = {
+        "HauhauCS/Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive:Q4_K_P" = { # codding
           hf = "HauhauCS/Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive";
           file = "Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive-Q4_K_P.gguf";
-          mmproj = "mmproj-Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive-f16.gguf";
           settings = {
             load-mode = "none";
+            flash-attn = "on";
             no-mmproj = true;
+            jinja = true;
             n-gpu-layers = 99;
+            n-cpu-moe = 38;
             ctx-size = 262000;
             cpu-mask = "0xFE";
             cpu-strict = 1;
-            n-cpu-moe = 38;
+            threads = 7;
             ctk = "q8_0";
             ctv = "q8_0";
-            fa = "on";
             ub = 1024;
             b = 2048;
             np = 1;
-            t = 7;
+          };
+        };
+        "unsloth/LFM2.5-24B-A2B-GGUF:UD-Q4_K_XL" = { # faster responses
+          hf = "unsloth/LFM2.5-24B-A2B-GGUF:UD-Q4_K_XL";
+          settings = {
+            load-mode = "mmap";
+            no-mmproj = true;
+            flash-attn = "on";
+            ctx-size = 128000;
+            jinja = true;
+            cpu-strict = 1;
+            n-cpu-moe = 30;
+            cpu-mask = "0xFE";
+            threads = 7;
+            ctk = "q8_0";
+            ctv = "q8_0";
+            ub = 2048;
+            b = 2048;
+            np = 1;
           };
         };
       };
