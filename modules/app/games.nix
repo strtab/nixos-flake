@@ -16,6 +16,7 @@
       portablemc # Console minecraft launcher
       protontricks
       steam-run
+      steamcmd
       nwjs # Launch rmmz games
     ];
   };
