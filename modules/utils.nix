@@ -112,6 +112,7 @@ in
     luarocks
     python3
     gnumake
+    openssl
     nodejs
     rustc
     dotnetCorePackages.sdk_10_0
