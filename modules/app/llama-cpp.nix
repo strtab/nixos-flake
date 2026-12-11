@@ -9,12 +9,12 @@
 #   modelsMax = 2; # chat model and embedding model resident together
 #   ui = false; # disable the built-in web UI of the main server
 #
-#   models."qwen-agent" = {
+#   models."fredrezones55/Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive:Q4_K_P" = {
 #     hf = "fredrezones55/Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive:Q4_K_P";
 #     settings.temp = 0.6; # optional llama-server flags without dashes
 #     settings.n-cpu-moe = 40;
 #   };
-#   models."coder" = {
+#   models."Qwen/Qwen2.5-Coder-7B-GGUF" = {
 #     hf = "Qwen/Qwen2.5-Coder-7B-GGUF";
 #     file = "qwen2.5-coder-7b-q8_0.gguf"; # exact file instead of a quant tag
 #   };
@@ -22,7 +22,7 @@
 #   # Embedding model for RAG tools (pi-semsearch, pi-knowledge): loaded on
 #   # demand and unloaded after sleep-idle-seconds.
 #   # Clients use port 9931 and the model name "embedding".
-#   models."embedding" = {
+#   models."Qwen/Qwen3-Embedding-0.6B-GGUF:Q8_0" = {
 #     hf = "Qwen/Qwen3-Embedding-0.6B-GGUF:Q8_0";
 #     settings = {
 #       embedding = true;
@@ -78,6 +78,11 @@ in
     port = lib.mkOption {
       type = lib.types.port;
       default = 9931;
+    };
+
+    host = lib.mkOption {
+      type = lib.types.str;
+      default = "127.0.0.1";
     };
 
     ui = lib.mkOption {
@@ -147,6 +152,7 @@ in
     services.llama-cpp = {
       enable = true;
       package = cfg.package;
+      host = cfg.host;
       port = cfg.port;
       extraFlags = [
         (if cfg.ui then "--ui" else "--no-ui")
