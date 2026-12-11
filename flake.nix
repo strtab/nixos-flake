@@ -29,6 +29,9 @@
     ponytail-skills.url = "github:DietrichGebert/ponytail";
     ponytail-skills.flake = false;
 
+    llama-cpp.url = "github:ggml-org/llama.cpp?ref=v1.1.1";
+    llama-cpp.flake = false;
+
     # Coding agent
     pi-hm.url = "github:strtab/pi-hm";
     pi-hm.inputs.nixpkgs.follows = "nixpkgs";

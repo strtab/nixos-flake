@@ -9,7 +9,7 @@ let
   noProxy = lib.concatStringsSep "," [
     "localhost"
     "127.0.0.1"
-    "192.168.1.1"
+    "192.168.1.0/24"
     "homelab"
     ".lan"
     ".localdomain.com"
@@ -33,9 +33,26 @@ let
       # CUDA 13 dropped Pascal (sm_61), so pin the CUDA 12 toolchain
       cudaPackages = pkgs-unstable.cudaPackages_12;
     }).overrideAttrs
-      (old: {
-        cmakeFlags = (old.cmakeFlags or [ ]) ++ [ "-DCMAKE_CUDA_ARCHITECTURES=61" ];
-      });
+      (
+        finalAttrs: old: {
+          version = "1.1.1";
+          src = inputs.llama-cpp;
+          npmDeps = null;
+
+          nativeBuildInputs = builtins.filter (drv: drv != pkgs-unstable.npmHooks.npmConfigHook) (
+            old.nativeBuildInputs or [ ]
+          );
+
+          preConfigure = ''
+            prependToVar cmakeFlags "-DLLAMA_BUILD_COMMIT:STRING=v1.1.1"
+          '';
+
+          cmakeFlags = (old.cmakeFlags or [ ]) ++ [
+            "-DCMAKE_CUDA_ARCHITECTURES=61"
+            "-DLLAMA_BUILD_SERVER=ON"
+          ];
+        }
+      );
 in
 {
   imports = [
@@ -64,41 +81,22 @@ in
       enable = true;
       package = llama-cpp-pascal;
       ui = false;
-      keepAlive = 1800;
+      host = "0.0.0.0";
+      keepAlive = 180;
       models = {
-        "HauhauCS/Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive:Q4_K_P" = { # codding
-          hf = "HauhauCS/Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive";
-          file = "Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive-Q4_K_P.gguf";
+        "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF:Q4_K_M" = {
+          hf = "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF:Q4_K_M";
           settings = {
             load-mode = "none";
+            no-mmproj-offload = true;
+            context-shift = true;
             flash-attn = "on";
-            no-mmproj = true;
             jinja = true;
-            n-gpu-layers = 99;
-            n-cpu-moe = 38;
-            ctx-size = 262000;
-            cpu-mask = "0xFE";
-            cpu-strict = 1;
-            threads = 7;
-            ctk = "q8_0";
-            ctv = "q8_0";
-            ub = 1024;
-            b = 2048;
-            np = 1;
-          };
-        };
-        "unsloth/LFM2.5-24B-A2B-GGUF:UD-Q4_K_XL" = { # faster responses
-          hf = "unsloth/LFM2.5-24B-A2B-GGUF:UD-Q4_K_XL";
-          settings = {
-            load-mode = "mmap";
-            no-mmproj = true;
-            flash-attn = "on";
-            ctx-size = 128000;
-            jinja = true;
-            cpu-strict = 1;
-            n-cpu-moe = 30;
-            cpu-mask = "0xFE";
-            threads = 7;
+            cpu-moe = true;
+            cpu-strict = 0;
+            spec-type = "draft-mtp";
+            spec-draft-n-max = 2;
+            spec-draft-p-min = 0.5;
             ctk = "q8_0";
             ctv = "q8_0";
             ub = 2048;
