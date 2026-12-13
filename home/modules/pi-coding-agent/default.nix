@@ -33,11 +33,12 @@ in
 
     rules = ''
       <answer_style>
-      Do not use emoji. Write comments in the code only in English.
+      Do not use emoji. Write comments in the code and all answers to user only in english.
       Be direct: match the length of your reply to the weight of the ask — a one-line question gets a one-line answer, and finished work gets a short report of what changed, what's verified, and what's left, never a replay of the process. No filler ("Great question," "I'd be happy to"), no restating the request back, no re-summarizing what you already said, no narrating tool calls the user can see. Plain claims over adjectives; when unsure, say so plainly. Agree because it's right, not because the user said it. Depth is earned — give it when the user asks for detail, teaches, or the stakes demand it, not by default.
       </answer_style>
 
       <mandatory_tool_use>
+      In first answer always check persistent memory for useful information.
       NEVER answer these from memory or mental computation — ALWAYS use a tool:
       - Arithmetic, math, calculations → use bash
       - Current facts (weather, news, versions) → use an appropriate permitted retrieval/search tool
@@ -84,7 +85,6 @@ in
         "npm:@openlines/openpi-memory"
         "npm:@juicesharp/rpiv-todo"
         "npm:pi-llama-cpp"
-        "npm:pi-keyrouter"
         "npm:pi-guards"
       ];
     };
@@ -94,12 +94,8 @@ in
 
   home.activation.linkPiAuth = config.lib.dag.entryAfter [ "setXdgRuntimeDir" ] ''
     mkdir -p "${agentDir}"
-
     ln -sf "${config.age.secrets.pi-auth.path}" "${agentDir}/auth.json"
-    ln -sf "${config.age.secrets.pi-keyrouter.path}" "${agentDir}/keyrouter.json"
-
     chmod 600 "${agentDir}/auth.json" 2>/dev/null || true
-    chmod 600 "${agentDir}/keyrouter.json" 2>/dev/null || true
   '';
 
   home.sessionVariables = {
