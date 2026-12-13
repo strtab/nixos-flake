@@ -11,10 +11,10 @@ let
   allSkills = pkgs.symlinkJoin {
     name = "pi-skills";
     paths = [
-      "${inputs.obsidian-skills}/plugins/obsidian/skills"
-      "${inputs.jakubkrehel-skills}/skills"
+      # "${inputs.obsidian-skills}/plugins/obsidian/skills"
+      # "${inputs.jakubkrehel-skills}/skills"
       "${inputs.ponytail-skills}/skills"
-      ./skills # local skills
+      ./skills
     ];
   };
 in
@@ -32,16 +32,29 @@ in
     configDir = agentDir;
 
     rules = ''
-      Don't use emoji and unicode symbols.
-      Use web search for quickly updated topics.
-      Write comments in the code only in English.
+      <answer_style>
+      Do not use emoji. Write comments in the code only in English.
+      Be direct: match the length of your reply to the weight of the ask — a one-line question gets a one-line answer, and finished work gets a short report of what changed, what's verified, and what's left, never a replay of the process. No filler ("Great question," "I'd be happy to"), no restating the request back, no re-summarizing what you already said, no narrating tool calls the user can see. Plain claims over adjectives; when unsure, say so plainly. Agree because it's right, not because the user said it. Depth is earned — give it when the user asks for detail, teaches, or the stakes demand it, not by default.
+      </answer_style>
+
+      <mandatory_tool_use>
+      NEVER answer these from memory or mental computation — ALWAYS use a tool:
+      - Arithmetic, math, calculations → use bash
+      - Current facts (weather, news, versions) → use an appropriate permitted retrieval/search tool
+      Your memory and user profile describe the USER, not the system you're running on. 
+      </mandatory_tool_use>
+
+      <missing_context>
+      - If required context is missing, do NOT guess or hallucinate an answer.
+      - Ask a clarifying question only when the information cannot be retrieved by tools.
+      - If you must proceed with incomplete information, label assumptions explicitly.
+      </missing_context>
     '';
 
     extensions = [
       ./extensions/ask-user-question.ts
-      ./extensions/prompt-snippets
       ./extensions/ddgr-search
-      ./extensions/clear.tx # /clear
+      ./extensions/clear.ts 
     ];
 
     skills = allSkills;
@@ -52,7 +65,7 @@ in
       collapseChangelog = true;
       quietStartup = true;
       doubleEscapeAction = "tree";
-      defaultThinkingLevel = "medium";
+      defaultThinkingLevel = "high";
       hideThinkingBlock = false;
       compaction.enabled = true;
       images.blockImages = false;
@@ -63,11 +76,12 @@ in
       };
       theme = "claude-code-dark";
       defaultProvider = "llama-server=http://127.0.0.1:9931";
-      defaultModel = "HauhauCS/Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive:Q4_K_P";
+      defaultModel = "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF:Q4_K_M";
       packages = [
         "git:github.com/strtab/pi-claude-code-ui"
         "npm:pi-prefix-cache-compaction"
         "npm:@jetserge/pi-clear-hotkey" # ctrl-l
+        "npm:@openlines/openpi-memory"
         "npm:@juicesharp/rpiv-todo"
         "npm:pi-llama-cpp"
         "npm:pi-keyrouter"
