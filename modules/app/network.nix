@@ -7,6 +7,7 @@
     freerdp
     samba
 
+    tcptraceroute
     inetutils
     dnsutils
     curlFull
