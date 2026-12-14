@@ -25,6 +25,8 @@ in
     html2text
     ffmpeg
     ddgr
+    prettier # used by pi-formatter
+    shfmt # used by pi-formatter
   ];
 
   programs.pi-coding-agent = {
@@ -55,7 +57,7 @@ in
     extensions = [
       ./extensions/ask-user-question.ts
       ./extensions/ddgr-search
-      ./extensions/clear.ts 
+      ./extensions/clear.ts
     ];
 
     skills = allSkills;
@@ -77,7 +79,7 @@ in
       };
       theme = "claude-code-dark";
       defaultProvider = "llama-server=http://127.0.0.1:9931";
-      defaultModel = "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF:Q4_K_M";
+      defaultModel = "unsloth/Qwen4-35B-A3B-GGUF:Q4_K_M";
       packages = [
         "git:github.com/strtab/pi-claude-code-ui"
         "npm:pi-prefix-cache-compaction"
@@ -86,10 +88,163 @@ in
         "npm:@juicesharp/rpiv-todo"
         "npm:pi-llama-cpp"
         "npm:pi-guards"
+        "npm:@ian-pascoe/pi-formatter"
+        "npm:pi-lsp"
       ];
+
+      formatter = {
+        formatters = {
+          gofmt = {
+            command = "gofmt";
+            args = [
+              "-w"
+              "$FILE"
+            ];
+            files.extensions = [ ".go" ];
+          };
+          nixfmt = {
+            command = "nixfmt";
+            args = [ "$FILE" ];
+            files.extensions = [ ".nix" ];
+          };
+          prettier = {
+            command = "prettier";
+            args = [
+              "--write"
+              "$FILE"
+            ];
+            files.extensions = [
+              ".js"
+              ".ts"
+              ".jsx"
+              ".tsx"
+              ".json"
+              ".jsonc"
+              ".yaml"
+              ".yml"
+              ".md"
+              ".mdx"
+              ".html"
+              ".css"
+              ".scss"
+            ];
+          };
+          shfmt = {
+            command = "shfmt";
+            args = [
+              "-w"
+              "$FILE"
+            ];
+            files.extensions = [ ".sh" ];
+          };
+        };
+      };
     };
 
     environment.PI_SKIP_VERSION_CHECK = "1";
+  };
+
+  # pi-lsp global config (auto-trusted); servers mirror the LSPs in home/modules/neovim.nix
+  home.file."${agentDir}/lsp.json".text = builtins.toJSON {
+    version = 1;
+    servers = [
+      {
+        id = "gopls";
+        include = [ "**/*.go" ];
+        rootMarkers = [ "go.mod" ];
+        bin = "gopls";
+        args = [ ];
+        cwd = "{root}";
+        languageIdByExtension = {
+          ".go" = "go";
+        };
+        startupTimeoutMs = 45000;
+        diagnosticsWaitMs = 1500;
+      }
+      {
+        id = "typescript";
+        include = [
+          "**/*.ts"
+          "**/*.tsx"
+          "**/*.js"
+          "**/*.jsx"
+        ];
+        rootMarkers = [
+          "package.json"
+          "tsconfig.json"
+        ];
+        bin = "typescript-language-server";
+        args = [ "--stdio" ];
+        cwd = "{root}";
+        languageIdByExtension = {
+          ".ts" = "typescript";
+          ".tsx" = "typescriptreact";
+          ".js" = "javascript";
+          ".jsx" = "javascriptreact";
+        };
+        startupTimeoutMs = 45000;
+        diagnosticsWaitMs = 2000;
+      }
+      {
+        id = "bash";
+        include = [ "**/*.sh" ];
+        rootMarkers = [ ".git" ];
+        bin = "bash-language-server";
+        args = [ "--stdio" ];
+        cwd = "{root}";
+        languageIdByExtension = {
+          ".sh" = "shellscript";
+        };
+        startupTimeoutMs = 45000;
+        diagnosticsWaitMs = 1500;
+      }
+      {
+        id = "yaml";
+        include = [
+          "**/*.yaml"
+          "**/*.yml"
+        ];
+        rootMarkers = [ ".git" ];
+        bin = "yaml-language-server";
+        args = [ "--stdio" ];
+        cwd = "{root}";
+        languageIdByExtension = {
+          ".yaml" = "yaml";
+          ".yml" = "yaml";
+        };
+        startupTimeoutMs = 45000;
+        diagnosticsWaitMs = 1500;
+      }
+      {
+        id = "lua";
+        include = [ "**/*.lua" ];
+        rootMarkers = [ ".git" ];
+        bin = "lua-language-server";
+        args = [ "--lsp" ];
+        cwd = "{root}";
+        languageIdByExtension = {
+          ".lua" = "lua";
+        };
+        startupTimeoutMs = 45000;
+        diagnosticsWaitMs = 1500;
+      }
+      {
+        id = "nixd";
+        include = [ "**/*.nix" ];
+        rootMarkers = [
+          "flake.nix"
+          ".git"
+        ];
+        bin = "nixd";
+        args = [ ];
+        cwd = "{root}";
+        languageIdByExtension = {
+          ".nix" = "nix";
+        };
+        startupTimeoutMs = 45000;
+        diagnosticsWaitMs = 1500;
+      }
+    ];
   };
 
   home.activation.linkPiAuth = config.lib.dag.entryAfter [ "setXdgRuntimeDir" ] ''
