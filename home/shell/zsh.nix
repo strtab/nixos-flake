@@ -22,8 +22,7 @@
     dotDir = "${config.xdg.configHome}/zsh";
     history = {
       path = "${config.xdg.configHome}/zsh/histfile";
-      save = 500000;
-      size = 500000;
+      save = 10000000;
     };
     initContent = ''
       PROMPT='%n@%m %1~ %# '
