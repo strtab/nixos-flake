@@ -131,7 +131,7 @@
     "hagezi_piracy": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-pEJi82uje8kEj8yvSLv3sql2WJuP2JAxBom5uicOlR8=",
+        "narHash": "sha256-9J3dHruoPzHNDbHIY3tkgFnicaCgQ2FPVFC7EtTc93U=",
         "type": "file",
         "url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/anti.piracy-onlydomains.txt"
       },
@@ -143,7 +143,7 @@
     "hagezi_pro": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-GMrPce+2yWBmhidHkw9v7xHRDbF/1KUh1FRiBNkBBqE=",
+        "narHash": "sha256-8Cr+UG+cnP74FHXe34PWgNF/06tTjSbEjB50tp8wC6s=",
         "type": "file",
         "url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/pro.plus-onlydomains.txt"
       },
@@ -159,11 +159,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797010493,
-        "narHash": "sha256-ksdN067di8A+iNAeo9kk+qK6xcIVGfNq0x3HMjarAP8=",
+        "lastModified": 1797283804,
+        "narHash": "sha256-PN7yWQhErMfXuPsYc+aSRDLmA+3IqCr0cv38ieo08gc=",
         "owner": "amaanq",
         "repo": "helium-flake",
-        "rev": "1f35bf550d7416f6ce593dfc116f4728b11ab971",
+        "rev": "1b1b02ddd4f4d07b7db5eb2933558fd111121135",
         "type": "github"
       },
       "original": {
@@ -699,11 +699,11 @@
     },
     "nixpkgs-unstable": {
       "locked": {
-        "lastModified": 1796840808,
-        "narHash": "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y=",
+        "lastModified": 1797333387,
+        "narHash": "sha256-9v7b6pvlx1WyNgmmyRbquy/NZUev21epOQBK3x6jFUM=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
+        "rev": "0e38b80e89954d74990f056730ca713b6d95cdd6",
         "type": "github"
       },
       "original": {
@@ -731,11 +731,11 @@
     },
     "nixpkgs_3": {
       "locked": {
-        "lastModified": 1796961681,
-        "narHash": "sha256-qKfKNbrQdLlr6oLhAnLBy0DauTxLahtUDAolnDLX+2s=",
+        "lastModified": 1797294582,
+        "narHash": "sha256-wh8Pnx5zmTkWtD1m51O4MbTtpV55y61KSLTyb7VQNjc=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "d80303f81960ce9fb2a936d5346dc2d84b847b6f",
+        "rev": "30b364446a7aa3aeffd1995c318a599063e6d541",
         "type": "github"
       },
       "original": {
@@ -748,11 +748,11 @@
     "obsidian-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1795714998,
-        "narHash": "sha256-OBqGXILvtpMiwe7ErNVeY71j2FCO2mSwNomu0T+4ngU=",
+        "lastModified": 1797270654,
+        "narHash": "sha256-Xk2U/52txz+Yei9IW0Uv24PmZIDKpasWYjt/bURRzKs=",
         "owner": "kepano",
         "repo": "obsidian-skills",
-        "rev": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
+        "rev": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5",
         "type": "github"
       },
       "original": {
@@ -810,11 +810,11 @@
     "ponytail-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1797137919,
-        "narHash": "sha256-W8ZTj0LUwS7uv8r2GUtgIO2d1Hiy4k73jCicv8aNMQE=",
+        "lastModified": 1797270297,
+        "narHash": "sha256-HEOaEVuNmyjMYNSpZwHJxjfgYRbBqvaqqzYOs4zl7g8=",
         "owner": "DietrichGebert",
         "repo": "ponytail",
-        "rev": "5cc61361772831d090f2f4c37129580d3be692ff",
+        "rev": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
         "type": "github"
       },
       "original": {
