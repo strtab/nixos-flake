@@ -131,7 +131,7 @@ in
       };
       theme = "claude-code-dark";
       defaultProvider = "llama-server=http://127.0.0.1:9931";
-      defaultModel = "unsloth/Qwen4-35B-A3B-GGUF:Q4_K_M";
+      defaultModel = "HauhauCS/Qwen4-35B-A3B-Uncensored-HauhauCS-Balanced:Q4_K_P";
       packages = [
         "git:github.com/strtab/pi-claude-code-ui"
         "npm:pi-prefix-cache-compaction"
